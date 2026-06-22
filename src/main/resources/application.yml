@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: chen-reactagent
+  profiles:
+    active: local
+  sql:
+    init:
+      schema-locations: classpath:org/springframework/ai/chat/memory/repository/jdbc/schema-postgresql.sql
+  ai:
+    mcp:
+      client:
+        stdio:
+          servers-configuration: classpath:/mcp-servers.json
+    dashscope:
+      chat:
+        options:
+          model: qwen-max
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+            platform: postgresql
+  datasource:
+    url: jdbc:postgresql://localhost:5433/chen_reactagent
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.chen.agent.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

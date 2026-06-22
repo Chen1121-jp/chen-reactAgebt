@@ -1,0 +1,20 @@
+spring:
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: your-email@qq.com
+    password: your-smtp-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+  ai:
+    dashscope:
+      api-key: your-dashscope-api-key
+  datasource:
+    username: your-db-username
+    password: your-db-password
+search-api:
+  api-key: your-search-api-key
